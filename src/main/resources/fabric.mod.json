@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "civianebe",
+	"version": "${version}",
+	"name": "CiviaNebe",
+	"description": "Na serveru TheCivia vypne shadery Irisu ve světech s vlastní oblohou a mlhou. Po odchodu je zase zapne.",
+	"authors": ["TheCivia"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["net.thecivia.nebe.CiviaNebe"]
+	},
+	"mixins": ["civianebe.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"iris": ">=1.12.0",
+		"java": ">=25"
+	}
+}
