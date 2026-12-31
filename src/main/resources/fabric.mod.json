@@ -3,7 +3,7 @@
 	"id": "civianebe",
 	"version": "${version}",
 	"name": "CiviaNebe",
-	"description": "Na serveru TheCivia vypne shadery Irisu ve světech s vlastní oblohou a mlhou. Po odchodu je zase zapne.",
+	"description": "Na serveru TheCivia vypne shadery Irisu a Distant Horizons ve světech s vlastní oblohou a mlhou. Po odchodu je zase zapne.",
 	"authors": ["TheCivia"],
 	"license": "MIT",
 	"environment": "client",

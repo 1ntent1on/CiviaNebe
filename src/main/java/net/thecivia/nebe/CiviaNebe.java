@@ -12,7 +12,7 @@ import net.minecraft.client.multiplayer.ServerData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Vypne shadery Irisu ve světech s vlastní oblohou a po odchodu je vrátí. Rozhoduje se jen při změně světa. */
+/** Vypne shadery Irisu a Distant Horizons ve světech s vlastní oblohou a po odchodu je vrátí. Rozhoduje se jen při změně světa. */
 public final class CiviaNebe implements ClientModInitializer {
 	static final Logger LOG = LoggerFactory.getLogger("CiviaNebe");
 	/** Přechod mezi servery za proxy nechá hru chvíli beze světa; teprve po téhle době jde o odpojení. */
@@ -40,7 +40,9 @@ public final class CiviaNebe implements ClientModInitializer {
 		ClientLevel svet = mc.level;
 		if (svet == null) {
 			minuly = null;
-			if (vypnuto && bezSveta++ >= ODPOJENI_TICKU) zapni("mimo svět");
+			if (bezSveta++ != ODPOJENI_TICKU) return;
+			Dalky.nastav(false);
+			if (vypnuto) zapni("mimo svět");
 			return;
 		}
 		bezSveta = 0;
@@ -49,7 +51,8 @@ public final class CiviaNebe implements ClientModInitializer {
 			String klic = svet.dimension().identifier().toString();
 			String adresa = adresa(mc);
 			boolean vypnout = nastaveni.nasServer(adresa) && nastaveni.vypnoutVe(klic);
-			LOG.info("Svět {}: shadery {}", klic, vypnout ? "vypnout" : "nechat");
+			LOG.info("Svět {} na {}: shadery {}", klic, adresa, vypnout ? "vypnout" : "nechat");
+			Dalky.nastav(vypnout);
 			if (vypnout) vypni(klic);
 			else if (vypnuto) zapni(klic);
 		} else if (vypnuto && zapnute()) {
