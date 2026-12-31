@@ -53,6 +53,7 @@ public final class CiviaNebe implements ClientModInitializer {
 			boolean vypnout = nastaveni.nasServer(adresa) && nastaveni.vypnoutVe(klic);
 			LOG.info("Svět {} na {}: shadery {}", klic, adresa, vypnout ? "vypnout" : "nechat");
 			Dalky.nastav(vypnout);
+			Mlha.nastav(vypnout);
 			if (vypnout) vypni(klic);
 			else if (vypnuto) zapni(klic);
 		} else if (vypnuto && zapnute()) {

@@ -6,6 +6,8 @@ Některé světy na serveru mají vlastní oblohu, mlhu a barvy. Shaderpack je p
 
 Stejně zachází s [Distant Horizons](https://modrinth.com/mod/distanthorizons). Ten ve výchozím nastavení vypíná mlhu hry, a bez ní se vlastní obloha nevykreslí ani s vypnutými shadery. Bez Distant Horizons mod funguje také.
 
+Mlhu z biomu v těch světech vrací i tehdy, když ji změní jiný mod, třeba Sodium Extra.
+
 ## Instalace
 1. Minecraft 26.4 nebo 26.4.1 s [Fabric Loaderem](https://fabricmc.net/use/installer/), [Sodium](https://modrinth.com/mod/sodium) a [Iris](https://modrinth.com/mod/iris) 1.12 nebo novější. Vyzkoušeno na obou.
 2. `civianebe-<verze>.jar` dát do složky `mods`.
@@ -24,6 +26,10 @@ Platí to jen na `thecivia.net` a jeho subdoménách. Jinde a ve hře pro jednoh
 - Když hra spadne ve světě s vypnutými shadery, mod je při dalším spuštění vrátí.
 - Vzdálený terén z Distant Horizons v těch světech není vidět. Do jeho nastavení se nic neukládá.
 - Zapnutí shaderů načítá celý shaderpack, hra se při něm na pár vteřin zastaví. Vypnutí je hned.
+
+## Obloha pořád chybí?
+- Sodium Extra: v Details musí být zapnuté Sky.
+- V `logs/latest.log` hledejte řádky `CiviaNebe`. Pár vteřin po vstupu do světa tam mod píše mlhu z biomu a mlhu před úpravou.
 
 ## Nastavení
 `config/civianebe.json`, změna platí po restartu hry:
